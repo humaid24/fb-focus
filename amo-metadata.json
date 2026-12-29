@@ -1,0 +1,22 @@
+{
+  "default_locale": "en-US",
+  "slug": "fb-focus",
+  "name": {
+    "en-US": "FB Focus"
+  },
+  "summary": {
+    "en-US": "Declutter Facebook and set a daily time limit with local controls for stories, reels, ads, suggestions and other distracting sections."
+  },
+  "description": {
+    "en-US": "FB Focus is a Firefox extension that makes Facebook calmer and helps you keep track of your time on it. It is built for Firefox for Android and also runs on desktop Firefox.\n\n**Features**\n\n- Set a daily time limit and choose when to snooze it.\n- Show or hide a touch-through time-left label.\n- Hide stories, reels and short videos, sponsored posts, posts from people you do not follow, suggested groups and people you may know.\n- Use outline mode to troubleshoot Facebook layout changes.\n\nEverything is configured on one responsive settings page in light or dark mode.\n\n**Privacy**\n\nFB Focus works entirely on your device. It makes no network requests, collects no data and uses Firefox local extension storage for settings and today's usage counter.\n\nThe extension is not affiliated with Meta. Facebook is a trademark of Meta Platforms, Inc.\n\nCreated by Humaid Ugboc Abuzinjal."
+  },
+  "categories": {
+    "firefox": [
+      "social-communication"
+    ]
+  },
+  "version": {
+    "license": "MIT",
+    "approval_notes": "No build step is required. Install development tools with `npm install`, then run `npm run lint`. To try the extension on desktop Firefox, run `npm run start:desktop`. The extension needs permission for `*://*.facebook.com/*` only to hide page sections and show the time-left label. It makes no network requests and collects no data."
+  }
+}

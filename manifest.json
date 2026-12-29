@@ -1,0 +1,61 @@
+{
+  "manifest_version": 2,
+  "name": "FB Focus",
+  "version": "0.5.0",
+  "description": "Declutter Facebook and set a daily time limit: hide stories, reels, sponsored posts, suggestions and posts from people you do not follow.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "fb-focus@humaid.org",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "*://*.facebook.com/*"
+  ],
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "browser_action": {
+    "default_title": "FB Focus",
+    "default_icon": {
+      "48": "icons/icon-48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": false,
+      "js": [
+        "content/rules.js",
+        "content/hide.js",
+        "content/limit-overlay.js"
+      ],
+      "css": [
+        "content/hide.css"
+      ]
+    }
+  ]
+}

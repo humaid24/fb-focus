@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FB Focus</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <header class="top">
+      <img src="../icons/icon-96.png" alt="" width="44" height="44" />
+      <div>
+        <h1>FB Focus</h1>
+        <p class="sub">Calmer Facebook, on your terms</p>
+      </div>
+    </header>
+
+    <section class="card today" aria-labelledby="today-title">
+      <h2 id="today-title">Today</h2>
+      <p class="big" id="left">&nbsp;</p>
+      <div class="bar" role="progressbar" aria-labelledby="today-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar">
+        <span id="fill"></span>
+      </div>
+      <p class="muted" id="used">&nbsp;</p>
+    </section>
+
+    <section class="card" aria-labelledby="limit-title">
+      <h2 id="limit-title">Daily limit</h2>
+
+      <label class="row">
+        <span class="text">
+          <span class="title">Limit my time on Facebook</span>
+          <span class="hint">Blocks Facebook once today's time is used up</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="dailyLimitEnabled" />
+      </label>
+
+      <div class="row stack" id="minutes-row">
+        <span class="text">
+          <span class="title">Minutes per day</span>
+        </span>
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="Less time">&minus;</button>
+          <input type="number" id="minutes" inputmode="numeric" min="1" max="600" step="1" aria-label="Minutes per day" />
+          <button type="button" id="plus" aria-label="More time">+</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Quick choices"></div>
+      </div>
+
+      <label class="row" id="badge-row">
+        <span class="text">
+          <span class="title">Show time left</span>
+          <span class="hint">A small faded label at the bottom of Facebook. It ignores touches, so it never blocks scrolling.</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="showTimeLeft" />
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="hide-title">
+      <h2 id="hide-title">Hide on Facebook</h2>
+
+      <label class="row">
+        <span class="text">
+          <span class="title">Stories</span>
+          <span class="hint">The stories row at the top of the feed</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="hideStories" />
+      </label>
+      <label class="row">
+        <span class="text">
+          <span class="title">Reels &amp; short videos</span>
+          <span class="hint">Reels sections inside the feed</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="hideReels" />
+      </label>
+      <label class="row">
+        <span class="text">
+          <span class="title">Sponsored posts</span>
+          <span class="hint">Ads in your feed</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="hideSponsored" />
+      </label>
+      <label class="row">
+        <span class="text">
+          <span class="title">Posts from people you don't follow</span>
+          <span class="hint">Posts with a Follow, Add friend or Join button in the header</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="hidePeopleToFollow" />
+      </label>
+      <label class="row">
+        <span class="text">
+          <span class="title">Suggested groups</span>
+          <span class="hint">"Groups you may like" sections</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="hideSuggestedGroups" />
+      </label>
+      <label class="row">
+        <span class="text">
+          <span class="title">People you may know</span>
+          <span class="hint">Friend suggestions in the feed</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="hidePeopleYouMayKnow" />
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="help-title">
+      <h2 id="help-title">Troubleshooting</h2>
+
+      <label class="row">
+        <span class="text">
+          <span class="title">Outline instead of hide</span>
+          <span class="hint">Draws a red box with a label around what each option matches. Use it to see what an option catches after Facebook changes its layout.</span>
+        </span>
+        <input type="checkbox" role="switch" class="switch" data-key="debugOutline" />
+      </label>
+
+      <div class="row">
+        <span class="text">
+          <span class="title">Reset today's time</span>
+          <span class="hint">Sets the time used today back to zero</span>
+        </span>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>FB Focus <span id="version"></span> &middot; Everything stays on this device. Not affiliated with Meta.</p>
+    </footer>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="options.js"></script>
+</body>
+</html>

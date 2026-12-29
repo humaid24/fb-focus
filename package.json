@@ -1,0 +1,28 @@
+{
+  "name": "fb-focus",
+  "version": "0.5.0",
+  "description": "Firefox extension that declutters Facebook and sets a daily time limit.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "web-ext lint",
+    "build": "web-ext build",
+    "start:desktop": "web-ext run",
+    "start:android": "web-ext run --target=firefox-android --firefox-apk=org.mozilla.firefox"
+  },
+  "devDependencies": {
+    "web-ext": "^8.0.0"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "README.md",
+      "package.json",
+      "package-lock.json",
+      "docs",
+      ".gitignore"
+    ],
+    "build": {
+      "overwriteDest": true
+    }
+  }
+}
